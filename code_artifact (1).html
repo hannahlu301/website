@@ -1,0 +1,205 @@
+<!-- ... existing code ... -->
+                        <span id="nav-stamp-balloon" class="w-7 h-7 rounded-full border-2 border-dashed border-stone-300 flex items-center justify-center text-xs text-stone-300 font-bold" title="射氣球">球</span>
+                        <span id="nav-stamp-riddle" class="w-7 h-7 rounded-full border-2 border-dashed border-stone-300 flex items-center justify-center text-xs text-stone-300 font-bold" title="猜燈謎">謎</span>
+                        <span id="nav-stamp-shaveice" class="w-7 h-7 rounded-full border-2 border-dashed border-stone-300 flex items-center justify-center text-xs text-stone-300 font-bold" title="刨冰">冰</span>
+                        <span id="nav-stamp-ringtoss" class="w-7 h-7 rounded-full border-2 border-dashed border-stone-300 flex items-center justify-center text-xs text-stone-300 font-bold" title="套圈圈">環</span>
+                    </div>
+                </div>
+<!-- ... existing code ... -->
+                <button onclick="switchBooth('shaveice')" id="tab-shaveice" class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-md flex items-center gap-2 bg-white/10 text-white hover:bg-white/20">
+                    <span>🍧</span>
+                    <span data-i18n="tab_shaveice">夏日刨冰屋</span>
+                </button>
+                <button onclick="switchBooth('ringtoss')" id="tab-ringtoss" class="px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-md flex items-center gap-2 bg-white/10 text-white hover:bg-white/20">
+                    <span>⭕</span>
+                    <span data-i18n="tab_ringtoss">夜市套圈圈</span>
+                </button>
+            </div>
+        </div>
+    </section>
+<!-- ... existing code ... -->
+            <button onclick="resetIceGame()" class="text-xs text-stone-500 underline hover:text-festival-indigo" data-i18n="ice_reset">清空重新製作</button>
+        </section>
+
+        <!-- ================= 攤位 9：夜市套圈圈 (Ring Toss) ================= -->
+        <section id="booth-ringtoss" class="hidden bg-white rounded-3xl shadow-xl border border-stone-200 p-6 sm:p-10 text-center">
+            <div class="inline-block px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold tracking-widest mb-3" data-i18n="ring_badge">BOOTH 09</div>
+            <h2 class="text-2xl sm:text-3xl font-black text-festival-indigo mb-2" data-i18n="ring_title">夜市套圈圈（輪投げ）</h2>
+            <p class="text-stone-500 text-sm sm:text-base mb-6" data-i18n="ring_desc">抓準時機點擊「拋出圓環」，套中發光的獎品 3 次即可獲得「環」字印章！</p>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 bg-stone-50 px-5 py-3 rounded-2xl border border-stone-200 mb-6 text-sm sm:text-base font-bold text-stone-700">
+                <div><span data-i18n="ring_score_label">成功套中：</span><span id="ring-score" class="text-festival-red font-mono text-xl">0</span> / 3</div>
+                <div id="ring-feedback" class="text-festival-indigo"></div>
+            </div>
+
+            <div class="relative w-full max-w-md h-64 mx-auto bg-gradient-to-b from-amber-50 to-orange-100 rounded-3xl border-4 border-amber-300 shadow-inner overflow-hidden mb-6">
+                <!-- 獎品目標 -->
+                <div id="ring-target" class="absolute top-8 left-1/2 -translate-x-1/2 text-5xl select-none transition-transform duration-200">
+                    🧸
+                </div>
+                <!-- 移動的圓環 -->
+                <div id="ring-hoop" class="absolute bottom-6 w-20 h-10 rounded-full border-[6px] border-festival-red shadow-lg pointer-events-none" style="left: 50%; transform: translateX(-50%); transition: bottom 0.35s ease-out;"></div>
+            </div>
+
+            <button onclick="throwRing()" id="ring-throw-btn" class="px-8 py-3 rounded-full bg-festival-red hover:bg-red-600 text-white font-black text-base shadow-lg transition-transform active:scale-95" data-i18n="ring_throw_btn">
+                ⭕ 拋出圓環！
+            </button>
+        </section>
+
+        <!-- 底部：祭典集章護照卡片 -->
+        <section class="mt-10 bg-festival-cream border-2 border-dashed border-festival-gold rounded-3xl p-6 sm:p-8 text-center">
+            <h3 class="text-xl font-black text-festival-indigo mb-2" data-i18n="pass_title">🎫 我的祭典集章護照</h3>
+            <p class="text-sm text-stone-600 mb-6" data-i18n="pass_desc">集滿 9 個攤位印章，即可解鎖「日台文化季・榮譽祭典達人」稱號！</p>
+
+            <div class="grid grid-cols-3 sm:grid-cols-9 gap-3 max-w-5xl mx-auto">
+<!-- ... existing code ... -->
+                <div class="bg-white rounded-2xl p-3 border border-stone-200 flex flex-col items-center justify-center aspect-square shadow-sm">
+                    <div id="card-stamp-shaveice" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-dashed border-stone-300 flex items-center justify-center text-xl font-black text-stone-300">冰</div>
+                    <span class="text-xs font-bold text-stone-500 mt-2" data-i18n="stamp_8_name">刨冰屋</span>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-stone-200 flex flex-col items-center justify-center aspect-square shadow-sm">
+                    <div id="card-stamp-ringtoss" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-dashed border-stone-300 flex items-center justify-center text-xl font-black text-stone-300">環</div>
+                    <span class="text-xs font-bold text-stone-500 mt-2" data-i18n="stamp_9_name">套圈圈</span>
+                </div>
+            </div>
+<!-- ... existing code ... -->
+                tab_riddle: "元宵猜燈謎",
+                tab_shaveice: "夏日刨冰屋",
+                tab_ringtoss: "夜市套圈圈",
+                omi_badge: "攤位 01",
+<!-- ... existing code ... -->
+                ice_dango: "白玉糰子",
+                ice_reset: "清空重新製作",
+                ring_badge: "攤位 09",
+                ring_title: "夜市套圈圈（輪投げ）",
+                ring_desc: "抓準時機點擊「拋出圓環」，套中發光的獎品 3 次即可獲得「環」字印章！",
+                ring_score_label: "成功套中：",
+                ring_throw_btn: "⭕ 拋出圓環！",
+                pass_title: "🎫 我的祭典集章護照",
+                pass_desc: "集滿 9 個攤位印章，即可解鎖「日台文化季・榮譽祭典達人」稱號！",
+<!-- ... existing code ... -->
+                stamp_7_name: "猜燈謎",
+                stamp_8_name: "刨冰屋",
+                stamp_9_name: "套圈圈",
+                pass_complete: "🎊 恭喜！您已集滿所有印章，成為「日台文化季・榮譽達人」！",
+<!-- ... existing code ... -->
+                tab_riddle: "ランタンクイズ",
+                tab_shaveice: "夏のかき氷屋",
+                tab_ringtoss: "夜市輪投げ",
+                omi_badge: "屋台 01",
+<!-- ... existing code ... -->
+                ice_dango: "白玉団子",
+                ice_reset: "作り直す",
+                ring_badge: "屋台 09",
+                ring_title: "夜市輪投げ",
+                ring_desc: "タイミングよく輪を投げて、景品に3回入れたら「環」スタンプGET！",
+                ring_score_label: "成功数：",
+                ring_throw_btn: "⭕ 輪を投げる！",
+                pass_title: "🎫 お祭りスタンプパスポート",
+                pass_desc: "9つの屋台スタンプを集めると「日台文化祭マスター」の称号をプレゼント！",
+<!-- ... existing code ... -->
+                stamp_7_name: "クイズ",
+                stamp_8_name: "かき氷",
+                stamp_9_name: "輪投げ",
+                pass_complete: "🎊 おめでとうございます！全スタンプ達成で「日台文化祭マスター」認定！",
+<!-- ... existing code ... -->
+        let currentLang = 'zh';
+        let stamps = { omikuji: false, memory: false, fish: false, darts: false, takoyaki: false, balloon: false, riddle: false, shaveice: false, ringtoss: false };
+        let lastFortuneIndex = 0;
+<!-- ... existing code ... -->
+        // ================= 3. 攤位切換 =================
+        function switchBooth(booth) {
+            // 切換攤位時停止套圈圈動畫迴圈，避免背景資源耗盡或當機
+            if (typeof ringRaf !== 'undefined' && ringRaf) {
+                cancelAnimationFrame(ringRaf);
+                ringRaf = null;
+            }
+
+            ['omikuji', 'memory', 'fish', 'darts', 'takoyaki', 'balloon', 'riddle', 'shaveice', 'ringtoss'].forEach(id => {
+                const boothEl = document.getElementById(`booth-${id}`);
+                const tabEl = document.getElementById(`tab-${id}`);
+                if (boothEl) boothEl.classList.add('hidden');
+                if (tabEl) tabEl.className = "px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-md flex items-center gap-2 bg-white/10 text-white hover:bg-white/20";
+            });
+            const activeBooth = document.getElementById(`booth-${booth}`);
+            const activeTab = document.getElementById(`tab-${booth}`);
+            if (activeBooth) activeBooth.classList.remove('hidden');
+            if (activeTab) activeTab.className = "px-5 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all shadow-lg flex items-center gap-2 bg-festival-red text-white scale-105";
+
+            if (booth === 'memory' && document.getElementById('memory-grid').children.length === 0) {
+                initMemoryGame();
+            }
+            if (booth === 'darts') {
+                startDartsLoop();
+            }
+            if (booth === 'takoyaki' && document.getElementById('takoyaki-grill').children.length === 0) {
+                initTakoyakiGame();
+            }
+            if (booth === 'riddle' && document.getElementById('rid-options').children.length === 0) {
+                renderRiddle();
+            }
+            if (booth === 'ringtoss') {
+                startRingLoop();
+            }
+        }
+<!-- ... existing code ... -->
+        function resetIceGame() {
+            iceStepCount = 0;
+            document.getElementById('ice-toppings').innerHTML = '';
+            document.getElementById('ice-dome').style.background = '';
+        }
+
+        // ================= 12. 遊戲 9：夜市套圈圈 =================
+        let ringPos = 50, ringDir = 1.6, ringRaf = null, ringThrowing = false, ringScore = 0;
+        const ringPrizes = ['🧸', '🪆', '🏮', '🍵', '🧋'];
+
+        function startRingLoop() {
+            if (ringRaf) cancelAnimationFrame(ringRaf);
+            const hoop = document.getElementById('ring-hoop');
+            if (!hoop) return;
+            function loop() {
+                if (!ringThrowing) {
+                    ringPos += ringDir;
+                    if (ringPos >= 85 || ringPos <= 15) ringDir *= -1;
+                    hoop.style.left = ringPos + '%';
+                }
+                ringRaf = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        function throwRing() {
+            if (ringThrowing) return;
+            ringThrowing = true;
+            const hoop = document.getElementById('ring-hoop');
+            const target = document.getElementById('ring-target');
+            const fb = document.getElementById('ring-feedback');
+            hoop.style.bottom = '148px';
+
+            setTimeout(() => {
+                const hit = Math.abs(ringPos - 50) <= 13;
+                if (hit) {
+                    ringScore++;
+                    document.getElementById('ring-score').textContent = ringScore;
+                    fb.textContent = currentLang === 'zh' ? '🎉 套中了！' : '🎉 ゲット！';
+                    fb.className = 'text-emerald-600 font-black';
+                    target.style.transform = 'translateX(-50%) scale(1.25)';
+                    if (ringScore >= 3) earnStamp('ringtoss');
+                } else {
+                    fb.textContent = currentLang === 'zh' ? '差一點，再試一次！' : 'おしい！もう一度！';
+                    fb.className = 'text-rose-500 font-bold';
+                }
+
+                setTimeout(() => {
+                    hoop.style.bottom = '24px';
+                    target.style.transform = 'translateX(-50%) scale(1)';
+                    if (hit) {
+                        target.textContent = ringPrizes[ringScore % ringPrizes.length];
+                    }
+                    ringThrowing = false;
+                }, 450);
+            }, 350);
+        }
+    </script>
+</body>
+</html>
